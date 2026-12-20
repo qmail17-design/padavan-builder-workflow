@@ -1,6 +1,8 @@
 # Настройка версии прошивки
 sed -i 's/^FIRMWARE_ROOTFS_VER.*/FIRMWARE_ROOTFS_VER=3.9L/' padavan-ng/trunk/versions.inc
 sed -i 's/^FIRMWARE_BUILDS_VER.*/FIRMWARE_BUILDS_VER=102/' padavan-ng/trunk/versions.inc
+sed -i 's/^# CONFIG_IP_SET is not set$/CONFIG_IP_SET=y/' padavan-ng/trunk/configs/boards/XIAOMI/MI-3/kernel-3.4.x.config
+echo 'CONFIG_IP_SET_BITMAP_PORT=m' >> .config
 
 # Установка последней версии zapret
 ZAPRET_REPO="https://github.com/bol-van/zapret.git"
