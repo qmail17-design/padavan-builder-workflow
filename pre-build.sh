@@ -2,7 +2,10 @@
 sed -i 's/^FIRMWARE_ROOTFS_VER.*/FIRMWARE_ROOTFS_VER=3.9L/' padavan-ng/trunk/versions.inc
 sed -i 's/^FIRMWARE_BUILDS_VER.*/FIRMWARE_BUILDS_VER=102/' padavan-ng/trunk/versions.inc
 sed -i 's/^# CONFIG_IP_SET is not set$/CONFIG_IP_SET=y/' padavan-ng/trunk/configs/boards/XIAOMI/MI-3/kernel-3.4.x.config
-echo 'CONFIG_IP_SET_BITMAP_PORT=m' >> .config
+sed -i 's/^# CONFIG_NETFILTER_NETLINK_QUEUE is not set$/CONFIG_NETFILTER_NETLINK_QUEUE=y/' padavan-ng/trunk/configs/boards/XIAOMI/MI-3/kernel-3.4.x.config
+sed -i 's/^# CONFIG_NETFILTER_XT_TARGET_NFQUEUE is not set$/CONFIG_NETFILTER_XT_TARGET_NFQUEUE=y/' padavan-ng/trunk/configs/boards/XIAOMI/MI-3/kernel-3.4.x.config
+sed -i 's/^# CONFIG_IP_NF_QUEUE is not set$/CONFIG_IP_NF_QUEUE=y/' padavan-ng/trunk/configs/boards/XIAOMI/MI-3/kernel-3.4.x.config
+echo 'CONFIG_IP_SET_BITMAP_PORT=y' >> .config
 
 # Установка последней версии zapret
 ZAPRET_REPO="https://github.com/bol-van/zapret.git"
